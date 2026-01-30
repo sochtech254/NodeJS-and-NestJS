@@ -1,0 +1,5 @@
+This is a sample text which we are going to read using NODEJS.
+
+The content of this file will be be appended to the content of input.txt and will be written in output.txt file
+
+Date created Tue Jan 20 2026 19:21:08 GMT+0300 (East Africa Time)

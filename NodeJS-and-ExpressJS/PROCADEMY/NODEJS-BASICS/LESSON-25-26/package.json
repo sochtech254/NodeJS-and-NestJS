@@ -1,0 +1,18 @@
+{
+  "name": "lesson-25-26",
+  "version": "1.0.0",
+  "description": "Intro to npm, some of its packages and installs ",
+  "license": "ISC",
+  "author": "sochtech254",
+  "type": "module",
+  "main": "app.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "express": "^5.2.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.11"
+  }
+}

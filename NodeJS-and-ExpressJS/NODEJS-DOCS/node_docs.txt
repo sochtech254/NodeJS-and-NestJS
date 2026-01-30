@@ -1,0 +1,149 @@
+Node.js is an open-source and cross-platform JavaScript runtime environment. It is a popular tool for almost any kind of project!
+
+A Node.js app runs in a single process, without creating a new thread for every request. Node.js provides a set of asynchronous I/O primitives
+in its standard library that prevent JavaScript code from blocking. In addition, libraries in Node.js are generally written using non-blocking 
+paradigms. Accordingly, blocking behavior is the exception rather than the norm in Node.js.
+
+What is recommended to learn before diving deep with Node.js?
+    Lexical Structure
+    Expressions
+    Data Types
+    Classes
+    Variables
+    Functions
+    this operator
+    Arrow Functions
+    Loops
+    Scopes
+    Arrays
+    Template Literals
+    Strict Mode
+    ECMAScript 2015 (ES6) and beyond
+    Asynchronous JavaScript
+The following concepts are also key to understand asynchronous programming, which is one of the fundamental parts of Node.js:
+    Asynchronous programming and callbacks
+    Timers
+    Promises
+    Async and Await
+    Closures
+    The Event Loop
+
+npm is the standard package manager for Node.js.
+Yarn and pnpm are alternatives to npm cli.
+npm installs, updates and manages downloads of dependencies of your project. Dependencies are pre-built pieces of code, such as libraries and 
+packages, that your Node.js application needs to work.
+
+A project has a package.json file, by running in the shell:
+npm install
+It will install everything the project needs, in the node_modules folder, creating it if it's not existing already.
+
+You can also install a specific package by running:
+npm install <package-name>
+
+Furthermore, since npm 5, this command adds <package-name> to the package.json file dependencies. Before version 5, you needed to add the 
+flag --save.
+Often you'll see more flags added to this command:
+    --save-dev installs and adds the entry to the package.json file devDependencies
+    --no-save installs but does not add the entry to the package.json file dependencies
+    --save-optional installs and adds the entry to the package.json file optionalDependencies
+    --no-optional will prevent optional dependencies from being installed
+Shorthands of the flags can also be used:
+    -S: --save
+    -D: --save-dev
+    -O: --save-optional
+As for the optionalDependencies the difference is that build failure of the dependency will not cause installation to fail. But it is your 
+program's responsibility to handle the lack of the dependency.
+
+Updating is also made easy, by running:
+npm update
+npm will check all packages for a newer version that satisfies your versioning constraints.
+You can specify a single package to update as well:
+npm update <package-name>
+
+In addition to plain downloads, npm also manages versioning, so you can specify any specific version of a package, or require a version 
+higher or lower than what you need.
+You can install a specific version of a package, by running:
+npm install <package-name>@<version>
+
+The package.json file supports a format for specifying command line tasks that can be run by using
+npm run <task-name>
+For example, you can run:
+$ npm run watch
+$ npm run dev
+$ npm run prod
+
+When started with the --inspect switch, a Node.js process listens for a debugging client. By default, it will listen at host and port 
+127.0.0.1:9229. Each process is also assigned a unique UUID.
+Inspector clients must know and specify host address, port, and UUID to connect. A full URL will look something like 
+ws://127.0.0.1:9229/0f2c936f-b1cd-4ac9-aab3-f63b0f33d55e.
+It is important to understand the security implications of exposing the debugger port on public and private networks.
+By default node --inspect binds to 127.0.0.1. You explicitly need to provide a public IP address or 0.0.0.0, etc., if you intend to allow 
+external connections to the debugger. Doing so may expose you to a potentially significant security threat. We suggest you ensure appropriate 
+firewalls and access controls are in place to prevent a security exposure.
+A minimal CLI debugger is available with node inspect myscript.js. Several commercial and open source tools can also connect to the Node.js 
+Inspector.
+The following table lists the impact of various runtime flags on debugging:
+Flag	                                Meaning
+--inspect	                            Enable inspector agent; Listen on default address and port (127.0.0.1:9229)
+--inspect=[host:port]	                Enable inspector agent; Bind to address or hostname host (default: 127.0.0.1); Listen on port port 
+                                        (default: 9229)
+--inspect-brk	                        Enable inspector agent; Listen on default address and port (127.0.0.1:9229); Break before user code 
+                                        starts
+--inspect-brk=[host:port]	            Enable inspector agent; Bind to address or hostname host (default: 127.0.0.1); Listen on port port 
+                                        (default: 9229); Break before user code starts
+--inspect-wait	                        Enable inspector agent; Listen on default address and port (127.0.0.1:9229); Wait for debugger to be 
+                                        attached.
+--inspect-wait=[host:port]	            Enable inspector agent; Bind to address or hostname host (default: 127.0.0.1); Listen on port port 
+                                        (default: 9229); Wait for debugger to be attached.
+--disable-sigusr1	                    Disable the ability of starting a debugging session by sending a SIGUSR1 signal to the process.
+node inspect script.js	                Spawn child process to run user's script under --inspect flag; and use main process to run CLI 
+                                        debugger.
+node inspect --port=xxxx script.js	    Spawn child process to run user's script under --inspect flag; and use main process to run CLI 
+                                        debugger. Listen on port port (default: 9229)
+
+We recommend that you never have the debugger listen on a public IP address. If you need to allow remote debugging connections we recommend 
+the  use of ssh tunnels instead. We provide the following example for illustrative purposes only. Please understand the security risk of 
+allowing remote access to a privileged service before proceeding.
+Let's say you are running Node.js on a remote machine, remote.example.com, that you want to be able to debug. On that machine, you should 
+start  the node process with the inspector listening only to localhost (the default):
+node --inspect server.js
+Now, on your local machine from where you want to initiate a debug client connection, you can setup an ssh tunnel:
+ssh -L 9221:localhost:9229 user@remote.example.com
+
+Undici is an HTTP client library that powers the fetch API in Node.js. It was written from scratch and does not rely on the built-in HTTP 
+client in Node.js. It includes a number of features that make it a good choice for high-performance applications.
+
+WebSocket is a standardized communication protocol that enables simultaneous two-way communication over a single TCP connection. It has 
+full-duplex or bi-directional capabilities that distinguishes it from HTTP. WebSocket achieves HTTP compatibility by using the HTTP Upgrade 
+header to transition protocols. It allows servers to push content to clients without initial requests and maintains open connections for 
+continuous message exchange, making it ideal for real-time data transfer with lower overhead than alternatives like HTTP polling. WebSocket 
+communications typically occur over TCP ports 443 (secured) or 80 (unsecured), helping bypass firewall restrictions on non-web connections. 
+The protocol defines its own URI schemes (ws:// and wss://) for unencrypted and encrypted connections respectively and supported by all major 
+browsers.
+Node.js can now act as a WebSocket client without relying on external libraries like ws or socket.io for client connections. This allows 
+Node.js applications to initiate and manage outgoing WebSocket connections directly, streamlining tasks such as connecting to real-time 
+data feeds or interacting with other WebSocket servers. Users can now create a websocket client connection with the standard new WebSocket() 
+constructor.
+Node.js v22 does not provide a built-in native WebSocket server implementation. To create a WebSocket server that accepts incoming connections 
+from web browsers or other clients, one still need to use libraries like ws or socket.io. This means that while Node.js can now easily connect 
+to WebSocket servers, it still requires external tools to become a WebSocket server.
+Node.js v22 empowers applications to seamlessly interact with WebSocket servers as clients, but the creation of WebSocket servers within 
+Node.js remains dependent on established libraries. This distinction is crucial for developers to understand when implementing real-time 
+communication in their Node.js projects.
+
+There is no difference between development and production in Node.js, i.e., there are no specific settings you need to apply to make Node.js 
+work in a production configuration. However, a few libraries in the npm registry recognize using the NODE_ENV variable and default it to a 
+development setting. Always run your Node.js with the NODE_ENV=production set.
+
+An environment is a digital platform or a system where engineers can build, test, deploy, and manage software products. Conventionally, there 
+are four stages or types of environments where our application is run:
+    Development
+    Testing
+    Staging
+    Production
+
+Profiling Node.js Applications
+Profiling a Node.js application involves measuring its performance by analyzing the CPU, memory, and other runtime metrics while the 
+application is running. This helps in identifying bottlenecks, high CPU usage, memory leaks, or slow function calls that may impact the 
+application's efficiency, responsiveness and scalability.
+

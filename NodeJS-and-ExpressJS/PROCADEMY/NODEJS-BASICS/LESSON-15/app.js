@@ -1,0 +1,35 @@
+import fs from 'fs';
+import http from 'node:http'
+
+const html = fs.readFileSync('./Template/index.html', 'utf-8');
+let products = JSON.parse(fs.readFileSync('./Data/products.json', 'utf-8'));
+
+const server = http.createServer((request, response) => {
+    console.log("A new request received.");
+    // If you uncomment the line below, you will receive errors
+    // response.writeHead(200, {'content-type':'text/html'});
+    let path = request.url;
+
+    if (path === '/' || path.toLocaleLowerCase() === '/home') {
+        response.writeHead(200, 'OK');
+        response.end(html.replace('{{%CONTENT%}}', 'You are in Home page'));
+    } else if (path.toLocaleLowerCase() === '/about') {
+        response.writeHead(200, 'OK');
+        response.end(html.replace('{{%CONTENT%}}', 'You are in About page'));
+    } else if (path.toLocaleLowerCase() === '/contact') {
+        response.writeHead(200, 'OK');
+        response.end(html.replace('{{%CONTENT%}}', 'You are in Contact page'));
+    } else if (path.toLocaleLowerCase() === '/products') {
+        response.writeHead(200, 'OK', {'content-type':'application/json'});
+        response.end('You are in products page');
+        console.log(products);
+        
+    } else {
+        response.writeHead(404, 'NOT FOUND');
+        response.end(html.replace('{{%CONTENT%}}', 'Error 404 : Page not found'));
+    }
+});
+
+server.listen(8000, '127.0.0.1', () => {
+    console.log('Server has started!');
+});

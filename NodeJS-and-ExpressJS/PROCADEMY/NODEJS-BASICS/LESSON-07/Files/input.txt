@@ -1,0 +1,1 @@
+This is a sample text which we are going to read using NODEJS.
